@@ -1,6 +1,14 @@
 # KION watch feedback and BERT4Rec
 
-Reproducible comparison of five ways to use film watch percentage as implicit feedback in a fixed compact BERT4Rec. [Инструкция на русском](README_RU.md).
+[Версия на русском](README_RU.md)
+
+## Main result
+
+Can watch depth improve movie recommendations? On KION data, we compared five ways to incorporate watch percentage into the same BERT4Rec architecture, training 30 models across two temporal cuts.
+
+Compared with **uniform weighting (ALL)**, weighting by watch percentage (**SOFT**) improved test **NDCG@10 by 4.43% and 4.46%** on the two cuts, respectively. The metric counts future films as relevant when the recorded watch percentage is at least 50%.
+
+[Results table](reference_results/independent_results_by_method.csv) · [Quick CPU check](#quick-cpu-check)
 
 The journal-submission manuscript and supplementary materials are in [docs/publication](docs/publication/README.md). The earlier research manuscript remains in `paper/`. The article links to the pinned scientific commit; the publication package was added later.
 
@@ -55,6 +63,8 @@ python reproduce.py --output outputs/continued --resume-from /path/to/saved/full
 ```
 
 `--max-runs` limits new models in an invocation, not the 30-model design. Test evaluation waits until the entire queue is finished. Existing complete runs are checked and reused. Save the full output folder with `runs/*/last.pt` and `best.pt` to continue; the light results ZIP deliberately excludes weights. Checkpoints are saved every 1,000 updates; after interruption up to 1,000 unsaved updates can repeat.
+
+### Quick CPU check
 
 CPU technical check (80 users/cut, two updates/model, not paper results):
 
